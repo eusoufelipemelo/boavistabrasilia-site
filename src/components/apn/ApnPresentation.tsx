@@ -11,7 +11,31 @@ import { ApnVideo } from "./ApnVideo";
 type Foto = { src: string; width: number; height: number; alt: string };
 const f = (nome: string, width: number, height: number, alt: string): Foto => ({ src: `/apn/${nome}.jpg`, width, height, alt });
 
-/** Slides 16 a 37 do arquivo, na mesma ordem. `par`: os dois recortes empilhados no celular. */
+/** Espaço Deca na CASACOR Brasília 2026: abre a galeria. Fotos em pé, três por tela. */
+const cc = (nome: string, width: number, height: number, alt: string) => f(`cc-${nome}`, width, height, alt);
+const CASACOR_ABERTURA: [Foto, Foto] = [
+  cc("mesa", 720, 1280, "Mesa de madeira com cesto de pães diante da cozinha verde do Espaço Deca na CASACOR Brasília 2026"),
+  cc("bancada-arte", 720, 1280, "Bancada com cooktop e banquetas verdes diante de um painel colorido, no Espaço Deca"),
+];
+const CASACOR: Foto[][] = [
+  [
+    cc("cozinha", 720, 1280, "Cozinha com ilha de pedra, armários verdes e forro de madeira, vista da mesa de jantar"),
+    cc("ilha", 720, 1280, "Ilha de pedra com banquetas verdes e prateleiras com louças ao fundo"),
+    cc("torres", 720, 1280, "Torres de armários verdes até o teto e floreira de madeira sobre a janela"),
+  ],
+  [
+    cc("tacas", 614, 944, "Mão retirando uma taça da cristaleira iluminada com fundo de madeira"),
+    cc("cristaleira", 625, 889, "Cristaleira com prateleiras de vidro iluminadas, taças e panelas laranja"),
+    cc("adega", 617, 933, "Gaveta de adega com garrafas de vinho deitadas"),
+  ],
+  [
+    cc("luz", 720, 1280, "Cozinha banhada pela luz da tarde, com ilha de pedra e banquetas"),
+    cc("prateleira", 623, 938, "Prateleira de vidro com perfil de luz, taças e panelas"),
+    cc("estante", 720, 1280, "Prateleiras abertas com louças sobre a bancada e armários verdes"),
+  ],
+];
+
+/** Slides 16 a 37 do arquivo, na mesma ordem (sem o slide do casal com o filho). `par`: os dois recortes empilhados no celular. */
 const GALERIA: { foto: Foto; par?: [Foto, Foto]; claro?: boolean }[] = [
   {
     foto: f("g01", 2000, 1125, "Vanessa Giácomo em sua cozinha e Danielle Winits em seu closet, clientes Boa Vista"),
@@ -19,10 +43,6 @@ const GALERIA: { foto: Foto; par?: [Foto, Foto]; claro?: boolean }[] = [
   },
   { foto: f("g02", 2000, 1125, "Naiara Azevedo, cliente Boa Vista, sentada junto à penteadeira iluminada") },
   { foto: f("g03", 2000, 1125, "Renato Aragão e família, clientes Boa Vista, à mesa diante de painéis de madeira") },
-  {
-    foto: f("g04", 2000, 1125, "Eduardo e Julia com o filho, clientes Boa Vista, e a sala com painel de TV da casa deles"),
-    par: [f("g04a", 765, 1125, "Eduardo e Julia, clientes Boa Vista, com o filho"), f("g04b", 1200, 1093, "Sala com painel de TV, ripado de madeira iluminado e adega")],
-  },
   { foto: f("g05", 2000, 1125, "Bruno, cliente Boa Vista, cantando e tocando violão no palco dos 30 anos da marca") },
   {
     foto: f("g06", 2000, 1125, "Coleção Flora: mão sobre tronco de árvore e cinco amostras de lâminas de madeira"),
@@ -72,7 +92,7 @@ const ETAPAS: Foto[] = [
   f("etapa-entrega", 562, 1000, "Móveis embalados entregues no imóvel"),
   f("etapa-montagem", 750, 1000, "Equipe montando os móveis"),
   f("etapa-pos", 687, 1000, "Ajuste com parafusadeira depois da montagem"),
-  f("etapa-assistencia", 687, 1000, "Regulagem de porta durante a assistência"),
+  f("etapa-assistencia-ia", 750, 1000, "Mãos regulando a dobradiça de uma porta de armário durante a assistência"),
 ];
 const NOMES_ETAPAS = ["Venda", "Medição", "Execução", "Fabricação", "Entrega", "Montagem", "Pós-montagem", "Assistência"];
 
@@ -112,11 +132,12 @@ export function ApnPresentation() {
     { titulo: "A loja de Brasília", inicio: 5 },
     { titulo: "Como trabalhamos", inicio: 7 },
     { titulo: "A solução completa", inicio: 10 },
-    { titulo: "Clientes e projetos", inicio: 13 },
-    { titulo: "Proposta", inicio: 35 },
-    { titulo: "Agradecimento", inicio: 37 },
+    { titulo: "CASACOR Brasília 2026", inicio: 13 },
+    { titulo: "Clientes e projetos", inicio: 14 + CASACOR.length },
+    { titulo: "Proposta", inicio: 14 + CASACOR.length + GALERIA.length },
+    { titulo: "Agradecimento", inicio: 14 + CASACOR.length + GALERIA.length + 2 },
   ];
-  const total = 13 + GALERIA.length + 3;
+  const total = 14 + CASACOR.length + GALERIA.length + 3;
 
   return (
     <>
@@ -291,12 +312,12 @@ export function ApnPresentation() {
           </div>
         </Tela>
 
-        {/* 9. Painel (slide 11, com nomes de clientes borrados) */}
-        <Tela nome="Painel de acompanhamento dos projetos" tom="branco">
+        {/* 9. Sistema de gestão (slide 11, com a tela do sistema usado em Brasília) */}
+        <Tela nome="Sistema de acompanhamento dos projetos">
           <div className="flex h-full flex-col">
-            <h2 className="apn-margem apn-t2 display shrink-0 text-ink portrait:!pb-4 landscape:!pb-2">Cada projeto acompanhado em um painel, etapa por etapa</h2>
+            <h2 className="apn-margem apn-t2 display shrink-0 text-surface portrait:!pb-4 landscape:!pb-2">Cada projeto acompanhado em um painel, etapa por etapa</h2>
             <div className="apn-pan relative min-h-0 flex-1 overflow-hidden">
-              <Image src="/apn/painel.jpg" alt="Painel de controle com as etapas de pré-venda, venda, medição, executivo, fabricação, entrega, montagem, pós-montagem e assistência técnica; os dados dos clientes estão borrados" width={1847} height={936} sizes="(orientation: portrait) 240vh, 100vw" className="apn-pan-foto landscape:!object-contain" />
+              <Image src="/apn/sistema.jpg" alt="Sistema de gestão com os dez processos de cada projeto: pré-venda, venda, medição, executivo, fabricação e compras, entrega, montagem, pós-montagem, concluído e assistência técnica" width={1600} height={761} sizes="(orientation: portrait) 240vh, 100vw" className="apn-pan-foto landscape:!object-contain" />
             </div>
           </div>
         </Tela>
@@ -305,12 +326,15 @@ export function ApnPresentation() {
         <Tela nome="Equipe de supervisão e montagem">
           <div className="grid h-full portrait:relative landscape:grid-cols-[minmax(0,0.7fr)_minmax(0,1.1fr)_auto]">
             <div className="relative hidden overflow-hidden landscape:block">
-              <Fundo foto={f("g17", 2000, 1125, "Cozinha com ilha, banquetas de palhinha e armários em dois tons")} />
+              <Image src="/ambientes/cozinha-5.jpg" alt="Cozinha com bancada de mármore, ripado de madeira e banquetas de palha" fill sizes="30vw" className="object-cover" />
             </div>
             <div className="apn-margem pointer-events-none flex items-center portrait:absolute portrait:inset-x-0 portrait:top-0 portrait:z-10 portrait:bg-[linear-gradient(to_bottom,rgb(32_30_30/0.88),transparent)] portrait:!pb-16">
               <h2 className="apn-t2 display text-surface">A Boa Vista Brasília conta com uma equipe especializada de supervisão e montagem</h2>
             </div>
-            <ApnVideo src="/apn/montagem.mp4" poster="/apn/montagem.jpg" titulo="Supervisão técnica da montagem" alt="Supervisor conferindo uma cozinha montada e fazendo anotações em um caderno" className="h-full portrait:w-full landscape:aspect-[9/16]" />
+            {/* lugar do vídeo da equipe de Brasília, quando for gravado */}
+            <div className="relative h-full overflow-hidden portrait:w-full landscape:aspect-[2/3]">
+              <Image src="/ambientes/cozinha-4.jpg" alt="Cozinha clara com armários até o teto, torneira dourada e bancada de pedra" fill sizes="(orientation: portrait) 100vw, 40vw" className="object-cover" />
+            </div>
           </div>
         </Tela>
 
@@ -351,7 +375,38 @@ export function ApnPresentation() {
           </div>
         </Tela>
 
-        {/* 14 a 35. Clientes e projetos (slides 16 a 37) */}
+        {/* 14. CASACOR Brasília 2026 */}
+        <Tela nome="Espaço Deca na CASACOR Brasília 2026">
+          <div className="grid h-full portrait:relative landscape:grid-cols-[minmax(0,1.1fr)_minmax(0,0.62fr)_minmax(0,0.62fr)] landscape:gap-1">
+            <div className="flex items-end portrait:absolute portrait:inset-x-0 portrait:bottom-0 portrait:z-10 portrait:bg-[linear-gradient(to_top,rgb(32_30_30/0.94),rgb(32_30_30/0.6)_60%,transparent)] portrait:pt-24 landscape:items-center">
+              <div className="apn-margem">
+                <p className="apn-c text-surface/70">CASACOR Brasília 2026</p>
+                <h2 className="apn-t1 display mt-2 text-surface">Espaço Deca, com execução da Boa Vista Brasília</h2>
+                <p className="apn-c mt-4 max-w-[40ch] text-surface/80">Projeto do arquiteto Jorge Zardo.</p>
+              </div>
+            </div>
+            {CASACOR_ABERTURA.map((p, i) => (
+              <div key={p.src} className={`relative overflow-hidden ${i === 0 ? "portrait:absolute portrait:inset-0" : "portrait:hidden"}`}>
+                <Image src={p.src} alt={p.alt} fill sizes="(orientation: portrait) 100vw, 25vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
+        </Tela>
+
+        {/* 15 a 17. CASACOR, três fotos por tela */}
+        {CASACOR.map((fotos, n) => (
+          <Tela key={fotos[0].src} nome={`CASACOR Brasília 2026, foto ${n + 2} de ${CASACOR.length + 1}`}>
+            <div className="grid h-full grid-cols-2 grid-rows-2 gap-1 landscape:grid-cols-3 landscape:grid-rows-1">
+              {fotos.map((p, i) => (
+                <div key={p.src} className={`relative overflow-hidden ${i === 0 ? "row-span-2 landscape:row-span-1" : ""}`}>
+                  <Image src={p.src} alt={p.alt} fill sizes="(orientation: portrait) 50vw, 34vw" className="object-cover" />
+                </div>
+              ))}
+            </div>
+          </Tela>
+        ))}
+
+        {/* Clientes e projetos (slides 16 a 37) */}
         {GALERIA.map(({ foto, par, claro }) => (
           <Tela key={foto.src} nome={foto.alt} tom={claro ? "branco" : "escuro"}>
             {par ? (
@@ -375,21 +430,21 @@ export function ApnPresentation() {
           </Tela>
         ))}
 
-        {/* 36. Proposta (slide 38) */}
+        {/* Proposta (slide 38) */}
         <Tela nome="Proposta" tom="claro">
           <div className="apn-margem flex h-full flex-col justify-center">
             <ApnPropostaCapa />
           </div>
         </Tela>
 
-        {/* 37. Ambientes e valores (slide 39) */}
+        {/* Ambientes e valores (slide 39) */}
         <Tela nome="Ambientes da proposta" tom="claro">
           <div data-rolagem-interna className="apn-rolagem apn-margem h-full">
             <ApnPropostaTabela />
           </div>
         </Tela>
 
-        {/* 38. Agradecimento (slide 40) */}
+        {/* Agradecimento (slide 40) */}
         <Tela nome="Agradecimento">
           <div className="absolute inset-0">
             <Fundo foto={f("obrigado", 2200, 1467, "Cozinha bege com uma pessoa em movimento junto à bancada")} foco="70% 50%" />
