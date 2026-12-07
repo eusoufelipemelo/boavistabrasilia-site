@@ -61,6 +61,7 @@ export function LeadForm({ whatsapp, regions, tone = "dark" }: { whatsapp: strin
     ].filter((l, i) => l !== "" || i === 1);
     const url = whatsappUrl(whatsapp, lines.join("\n"));
     if (!url) return;
+    (window as Window & { outboxContato?: (k: string) => void }).outboxContato?.("formulario");
     window.open(url, "_blank", "noopener");
     setSentUrl(url);
   }
@@ -84,7 +85,7 @@ export function LeadForm({ whatsapp, regions, tone = "dark" }: { whatsapp: strin
   }
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+    <form data-obx-ignore onSubmit={submit} noValidate className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
       <label className="block">
         <span className={label}>Nome *</span>
         <input name="nome" required autoComplete="name" className={`${field} mt-2`} placeholder="Seu nome" />

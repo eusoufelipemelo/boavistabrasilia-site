@@ -60,6 +60,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Marca que o JS está ativo antes da pintura: as animações de entrada só escondem conteúdo com JS. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Placar de Presença no Google (OutBox CMS): conta visitas por origem e cliques de contato, sem cookies. */}
+        <script src="https://cms.outboxgroup.com.br/placar.js" data-site="boavistabrasilia.com.br" defer />
       </head>
       <body className="flex min-h-full flex-col">
         <a

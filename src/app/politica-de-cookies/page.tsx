@@ -23,11 +23,14 @@ export default function CookiesPage() {
         <strong>O site da Boa Vista Brasília não usa cookies de publicidade, de redes sociais nem de análise de comportamento.</strong> Não há pixels de anúncio
         nem ferramentas de rastreamento de terceiros.
       </p>
-      <p>Guardamos apenas uma informação no armazenamento local do seu navegador:</p>
+      <p>Guardamos apenas duas informações no seu navegador:</p>
       <ul>
         <li>
           <strong>boavista-aviso-cookies</strong>: lembra que você já viu o aviso sobre cookies, para ele não aparecer em toda página. Não identifica
           você e fica só no seu aparelho.
+        </li>
+        <li>
+          <strong>obx_placar</strong>: guarda, só enquanto a aba estiver aberta, de onde você chegou ao site (por exemplo, uma busca no Google), para a contagem agregada de visitas e contatos. Some quando você fecha a aba e não identifica você.
         </li>
       </ul>
 
