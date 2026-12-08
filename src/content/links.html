@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F4F3F1">
+<title>Boa Vista Brasília</title>
+<meta name="description" content="WhatsApp, Instagram, ambientes e showroom da Boa Vista Brasília, móveis planejados de alto padrão com atendimento em todo o Brasil.">
+<link rel="canonical" href="https://www.boavistabrasilia.com.br/links">
+<link rel="icon" href="/icon">
+<link rel="apple-touch-icon" href="/apple-icon">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Boa Vista Brasília">
+<meta property="og:url" content="https://www.boavistabrasilia.com.br/links">
+<meta property="og:title" content="Fale com a Boa Vista Brasília">
+<meta property="og:description" content="WhatsApp, Instagram, ambientes e showroom da Boa Vista Brasília, móveis planejados de alto padrão com atendimento em todo o Brasil.">
+<meta property="og:image" content="https://www.boavistabrasilia.com.br/linkbio/og.jpg">
+<meta property="og:image:secure_url" content="https://www.boavistabrasilia.com.br/linkbio/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Os três sócios da Boa Vista Brasília no showroom">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fale com a Boa Vista Brasília">
+<meta name="twitter:description" content="WhatsApp, Instagram, ambientes e showroom da Boa Vista Brasília, móveis planejados de alto padrão com atendimento em todo o Brasil.">
+<meta name="twitter:image" content="https://www.boavistabrasilia.com.br/linkbio/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio, editorial, de quem repara nos detalhes — como o catálogo impresso de uma marcenaria de alto padrão
+   IDEA: o painel ripado com a fita de luz do showroom; a página continua em pedra clara e grafite, como o site deles
+   PICTURE: a foto dos sócios no showroom, de ponta a ponta, com a logo sobre o ripado
+   COLOUR and TYPE: pedra #F4F3F1, grafite, madeira como acento e um fio de luz âmbar; Instrument Serif + Manrope
+   LAYOUT: coluna de 520px, ritmo de catálogo: título, escolha, ação, depois provas e endereços */
+:root{color-scheme:light;--bg:#F4F3F1;--card:#fbfaf8;--ink:#22211e;--soft:#6c675f;--line:#e2ded7;--wood:#8b6a4b;--glow:#f0cf8c;--wa:#1f9d57}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:0 22px}
+.hero{position:relative;max-width:520px;margin:0 auto;aspect-ratio:900/1454;max-height:86vh;overflow:hidden;background:#3b3a33}
+.hero img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(rgba(244,243,241,0),var(--bg))}
+.brand{position:absolute;left:0;right:0;top:calc(min(100vw,520px)*.075);text-align:center;z-index:1}
+.brand h1{margin:0}
+.logo{display:block;width:min(64%,300px);height:auto;margin:0 auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.4))}
+.brand p{margin:8px 0 0;color:#fff;font-size:14px;letter-spacing:.02em;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.glow{position:absolute;left:0;right:0;top:calc(min(100vw,520px)*.3877);height:2px;background:var(--glow);box-shadow:0 0 18px 4px rgba(240,207,140,.55);z-index:1}
+main{position:relative;z-index:2;margin-top:-30px}
+.lead{font:400 clamp(34px,9.4vw,44px)/1.04 "Instrument Serif",serif;margin:0;text-wrap:balance}
+.lead i{color:var(--wood)}
+.sub{color:var(--soft);margin:12px 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:14px 8px;text-align:center}
+.facts div+div{border-left:1px solid var(--line)}
+.facts b{display:block;font:400 26px/1 "Instrument Serif",serif}
+.facts span{font-size:13px;color:var(--soft);line-height:1.3;display:block;margin-top:6px}
+.step{font-size:14px;font-weight:700;margin:26px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:focus-visible,.btn:focus-visible,.row:focus-visible{outline:2px solid var(--wood);outline-offset:3px}
+.btn{display:flex;align-items:center;gap:14px;text-decoration:none;min-height:66px;padding:12px 18px;border-radius:16px;margin-top:12px;font-weight:700;font-size:17px}
+.btn svg{width:26px;height:26px;flex:none}
+.btn small{display:block;font-weight:500;font-size:14px;opacity:.85}
+.btn .go{margin-left:auto;font-size:22px;opacity:.55}
+.wa{background:var(--wa);color:#fff;margin-top:20px;box-shadow:0 14px 28px -16px rgba(31,157,87,.9)}
+.ghost{background:var(--card);border:1px solid var(--line)}
+.preview{font-size:13px;color:var(--soft);margin:10px 2px 0}
+h2{font:400 32px/1.08 "Instrument Serif",serif;margin:48px 0 6px;text-wrap:balance}
+.kick{font-size:14px;color:var(--soft);margin:0}
+.casacor{margin-top:44px;background:var(--ink);color:#f3efe8;border-radius:20px;padding:24px 22px}
+.casacor small{color:var(--glow);font-weight:600;font-size:14px}
+.casacor p{font:400 26px/1.15 "Instrument Serif",serif;margin:6px 0 8px}
+.casacor span{color:#c9c2b6;font-size:15px}
+.list{margin:16px 0 0;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;text-decoration:none;padding:16px 2px;border-bottom:1px solid var(--line);min-height:56px}
+.row b{font:400 23px/1.1 "Instrument Serif",serif}
+.row span{color:var(--soft);font-size:14px;margin-left:auto;white-space:nowrap}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.person{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px}
+.person b{display:block;font:400 22px/1.1 "Instrument Serif",serif}
+.person span{font-size:13px;color:var(--soft);line-height:1.35;display:block;margin-top:4px}
+.svc{counter-reset:s;margin:16px 0 0;padding:0;list-style:none}
+.svc li{padding:12px 0 12px 40px;border-bottom:1px solid var(--line);position:relative}
+.svc li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--soft)}
+.svc b{display:block}
+.svc span{color:var(--soft);font-size:14px}
+.units{display:grid;gap:10px;margin-top:16px}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.unit b{font:400 24px/1.1 "Instrument Serif",serif;display:block}
+.unit p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.unit a{display:inline-block;margin-top:10px;font-weight:600;font-size:15px;color:var(--wood);text-decoration:none;min-height:24px}
+.hours{margin-top:14px;font-size:15px;color:var(--soft)}
+.hours b{color:var(--ink);font-weight:600}
+footer{margin-top:44px;padding:28px 22px 40px;text-align:center;border-top:1px solid var(--line);color:var(--soft);font-size:13px}
+footer p{font:italic 400 22px/1.2 "Instrument Serif",serif;color:var(--ink);margin:0 0 12px}
+@media(max-width:380px){.people{grid-template-columns:1fr}.facts b{font-size:22px}}
+@media(prefers-reduced-motion:no-preference){.glow{animation:on 1.4s .2s cubic-bezier(.2,.8,.2,1) both}@keyframes on{from{transform:scaleX(0);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="ph" src="/linkbio/socios.jpg" alt="Giovanna, Maikel e Thais, sócios da Boa Vista Brasília, no showroom">
+  <div class="brand"><h1><img class="logo" src="/linkbio/logo.png" alt="Boa Vista"></h1><p>Móveis planejados de alto padrão</p></div>
+  <div class="glow" aria-hidden="true"></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="lead">Móveis planejados para quem <i>repara nos detalhes</i></p>
+    <p class="sub">Projeto, produção e montagem pela mesma equipe. Atendimento no seu tempo, pelo WhatsApp.</p>
+
+    <div class="facts">
+      <div><b>10 anos</b><span>de garantia de fábrica</span></div>
+      <div><b>100%</b><span>editável até a aprovação</span></div>
+      <div><b>Alemão</b><span>maquinário de corte e usinagem</span></div>
+    </div>
+
+    <p class="step" id="l1">1. Qual ambiente?</p>
+    <div class="chips" role="group" aria-labelledby="l1" id="ambChips"></div>
+    <p class="step" id="l2">2. Você é…</p>
+    <div class="chips" role="group" aria-labelledby="l2" id="perChips"></div>
+
+    <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      <span>Falar com a Boa Vista<small>WhatsApp (61) 99669-4747</small></span>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+    <p class="preview" id="preview"></p>
+
+    <a class="btn ghost" href="https://www.instagram.com/boavistabrasilia" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      <span>Instagram Brasília<small>@boavistabrasilia</small></span><span class="go" aria-hidden="true">›</span>
+    </a>
+    <a class="btn ghost" href="https://www.instagram.com/boavistalem" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      <span>Instagram Luís Eduardo Magalhães<small>@boavistalem</small></span><span class="go" aria-hidden="true">›</span>
+    </a>
+    <a class="btn ghost" href="https://www.boavistabrasilia.com.br" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+      <span>Site oficial<small>boavistabrasilia.com.br</small></span><span class="go" aria-hidden="true">›</span>
+    </a>
+
+    <div class="casacor">
+      <small>CASACOR Brasília 2026</small>
+      <p>Espaço Deca, executado pela Boa Vista</p>
+      <span>Projeto do arquiteto Jorge Zardo.</span>
+    </div>
+
+    <h2>Ambientes que projetamos</h2>
+    <p class="kick">Veja os projetos de cada ambiente no site.</p>
+    <nav class="list" id="ambList" aria-label="Ambientes"></nav>
+
+    <h2>O que a gente faz</h2>
+    <ul class="svc">
+      <li><b>Projeto e móveis planejados</b><span>Para quem vai morar no espaço.</span></li>
+      <li><b>Execução do projeto do seu arquiteto</b><span>Para arquitetos e designers.</span></li>
+      <li><b>Construtoras e incorporadoras</b><span>Unidades mobiliadas, com padrão repetível.</span></li>
+      <li><b>Pós-entrega e garantia</b><span>A mesma equipe acompanha depois da montagem.</span></li>
+    </ul>
+
+    <h2>Uma loja conduzida pelos donos</h2>
+    <div class="people">
+      <div class="person"><b>Giovanna</b><span>Sócia · diretora administrativa</span></div>
+      <div class="person"><b>Maikel</b><span>Sócio · diretor de projetos</span></div>
+      <div class="person"><b>Thais</b><span>Sócia · diretora comercial</span></div>
+    </div>
+
+    <h2>Onde estamos</h2>
+    <div class="units">
+      <div class="unit"><b>Brasília · DF</b><p>Showroom no SIA Trecho 2, Lote 2005 a 2015, Sala 101A. CEP 71200-020.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=SIA+Trecho+2+Lote+2005+Sala+101A+Bras%C3%ADlia+DF" target="_blank" rel="noopener">Abrir no mapa ›</a></div>
+      <div class="unit"><b>Luís Eduardo Magalhães · BA</b><p>Atendimento pelo WhatsApp e pelo Instagram da unidade.</p>
+        <a href="https://www.instagram.com/boavistalem" target="_blank" rel="noopener">@boavistalem ›</a></div>
+    </div>
+    <p class="hours"><b>Segunda a sexta</b>, 9h às 19h · <b>Sábado</b>, 9h às 12h. Fora desses horários, com agendamento. Atendemos todo o Brasil.</p>
+    <p class="hours">E-mail: <b>comercial@boavistabrasilia.com</b></p>
+  </div>
+</main>
+
+<footer>
+  <p>Design que transforma. Exclusividade que inspira.</p>
+  Boa Vista Brasília · Grupo D'Kaza<br>Página produzida por Caju Rec
+</footer>
+
+<script>
+{
+const WA="5561996694747";
+const AMB=[["Cozinha","minha cozinha","cozinha"],["Closet","meu closet","closet"],["Dormitório","meu dormitório","dormitorio"],["Sala e home theater","minha sala","sala-e-home-theater"],["Home office","meu home office","home-office"],["Banheiro e lavabo","meu banheiro","banheiro-e-lavabo"],["Área gourmet","minha área gourmet",""],["Lavanderia","minha lavanderia",""],["Casa inteira","a casa inteira",""]];
+const PER=[["Vou morar no espaço","morar"],["Sou arquiteto(a)","arq"],["Construtora ou incorporadora","cons"]];
+let amb=null,per=null;
+const waBtn=document.getElementById('waBtn'),preview=document.getElementById('preview');
+const msg=()=>{const a=amb?AMB.find(x=>x[0]===amb):null;let t='Olá, Boa Vista! Vim pela página. ';
+  if(per==='arq')t+='Sou arquiteto(a) e quero orçar a execução de um projeto'+(a?' de '+a[0].toLowerCase():'')+'.';
+  else if(per==='cons')t+='Represento uma construtora/incorporadora e quero um orçamento'+(a?' de '+a[0].toLowerCase():'')+'.';
+  else t+='Quero planejar '+(a?a[1]:'um ambiente')+'.';
+  return t};
+const upd=()=>{const t=msg();waBtn.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);preview.textContent='Mensagem: “'+t+'”'};
+const mk=(box,items,get,set)=>{const el=document.getElementById(box);items.forEach(it=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=it[0];b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';el.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));if(on)b.setAttribute('aria-pressed','true');set(on?it:null);upd()});el.appendChild(b)})};
+mk('ambChips',AMB,null,it=>{amb=it?it[0]:null});
+mk('perChips',PER,null,it=>{per=it?it[1]:null});
+upd();
+const list=document.getElementById('ambList');
+AMB.filter(a=>a[2]).forEach(a=>{const r=document.createElement('a');r.className='row';r.href='https://www.boavistabrasilia.com.br/projetos/'+a[2];r.target='_blank';r.rel='noopener';
+  const b=document.createElement('b');b.textContent=a[0];const s=document.createElement('span');s.textContent='Ver projetos ›';r.append(b,s);list.appendChild(r)});
+}
+</script>
+</body>
+</html>
